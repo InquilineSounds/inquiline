@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inquiline — Music for the End of the World</title>
+  <meta name="description" content="Inquiline — darkwave and dungeon synth from Norman, Oklahoma. Explore the Darktime Relic interactive stem puzzle, Bandcamp pre-order, Ruins, Ombres, and Circe." />
+  <meta name="theme-color" content="#0b0e0d" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Inquiline — Music for the End of the World" />
+  <meta property="og:description" content="Darkwave and dungeon synth from Norman, Oklahoma. Darktime Relic interactive stem puzzle, Bandcamp pre-order, Ruins, Ombres, and Circe." />
+  <meta property="og:image" content="./inquiline.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Inquiline — Music for the End of the World" />
+  <meta name="twitter:description" content="Darkwave and dungeon synth from Norman, Oklahoma." />
+  <meta name="twitter:image" content="./inquiline.png" />
+
+  <!-- Google Fonts: Cinzel & Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="hub">
+    <!-- 1. HEADER -->
+    <header class="hub-header">
+      <div class="logo-wrap">
+        <picture>
+          <source srcset="./inquiline.avif" type="image/avif" />
+          <img
+            src="./inquiline.png"
+            alt="Inquiline"
+            class="logo-img"
+            width="1200"
+            height="320"
+            decoding="async"
+          />
+        </picture>
+      </div>
+      <p class="tagline">MUSIC FOR THE END OF THE WORLD</p>
+      <div class="header-rule" aria-hidden="true">
+        <svg class="rule-bracket" viewBox="0 0 12 12" fill="none">
+          <path d="M1 1V11H11" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+        <span class="rule-line"></span>
+        <svg class="rule-bracket" viewBox="0 0 12 12" fill="none">
+          <path d="M11 1V11H1" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+      </div>
+    </header>
+
+    <!-- 2. FEATURED INTERACTIVE FRAME: DARKTIME RELIC -->
+    <section class="relic-frame" aria-label="Darktime Relic Interactive Stem Puzzle">
+      <div class="relic-inner-border" aria-hidden="true"></div>
+
+      <!-- Victorian Corner Filigrees -->
+      <svg class="filigree filigree--tl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M2 22V8C2 4.686 4.686 2 8 2H22" stroke="currentColor" stroke-width="1.2" />
+        <path d="M2 14C2 9 6 5 11 5H16" stroke="currentColor" stroke-width="0.9" opacity="0.75" />
+        <circle cx="5.5" cy="5.5" r="1.2" fill="currentColor" />
+      </svg>
+      <svg class="filigree filigree--tr" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M22 22V8C22 4.686 19.314 2 16 2H2" stroke="currentColor" stroke-width="1.2" />
+        <path d="M22 14C22 9 18 5 13 5H8" stroke="currentColor" stroke-width="0.9" opacity="0.75" />
+        <circle cx="18.5" cy="5.5" r="1.2" fill="currentColor" />
+      </svg>
+      <svg class="filigree filigree--bl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M2 2V16C2 19.314 4.686 22 8 22H22" stroke="currentColor" stroke-width="1.2" />
+        <path d="M2 10C2 15 6 19 11 19H16" stroke="currentColor" stroke-width="0.9" opacity="0.75" />
+        <circle cx="5.5" cy="18.5" r="1.2" fill="currentColor" />
+      </svg>
+      <svg class="filigree filigree--br" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M22 2V16C22 19.314 19.314 22 16 22H2" stroke="currentColor" stroke-width="1.2" />
+        <path d="M22 10C22 15 18 19 13 19H8" stroke="currentColor" stroke-width="0.9" opacity="0.75" />
+        <circle cx="18.5" cy="18.5" r="1.2" fill="currentColor" />
+      </svg>
+
+      <div class="relic-topbar">
+        <button
+          type="button"
+          id="relic-deactivate"
+          class="relic-deactivate"
+          aria-label="Close Relic and return to Inquiline links"
+          hidden
+        >&larr; RETURN TO LINKS &times;</button>
+        <h1 class="relic-title">
+          <span class="album-title">Darktime</span>
+          <span class="label-caps">RELIC — INTERACTIVE STEM PUZZLE</span>
+        </h1>
+        <p class="relic-prompt" id="relic-prompt">[TAP UNMUTE INSIDE RELIC TO ENTER]</p>
+      </div>
+
+      <div class="relic-viewport">
+        <iframe
+          id="relic-iframe"
+          src="https://robvollmar.github.io/darktime-relic/"
+          title="Darktime Relic — Interactive Stem Puzzle"
+          allow="autoplay"
+          loading="eager"
+        ></iframe>
+      </div>
+
+      <div class="relic-bottombar">
+        <a
+          class="relic-fullscreen"
+          href="https://robvollmar.github.io/darktime-relic/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Fullscreen [&#8599;]</a>
+        <span class="relic-status">[TAP TO PLAY]</span>
+      </div>
+    </section>
+
+    <!-- 3. LINK TILES -->
+    <nav class="tiles" aria-label="Inquiline Releases">
+      <!-- Tile 1 -->
+      <a
+        class="tile tile--featured"
+        href="https://inquiline.bandcamp.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg class="tile-corner tile-corner--tl" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 12V4C1 2.343 2.343 1 4 1H12" stroke="currentColor" stroke-width="1.1" /></svg>
+        <svg class="tile-corner tile-corner--tr" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M15 12V4C15 2.343 13.657 1 12 1H4" stroke="currentColor" stroke-width="1.1" /></svg>
+        <svg class="tile-corner tile-corner--bl" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 4V12C1 13.657 2.343 15 4 15H12" stroke="currentColor" stroke-width="1.1" /></svg>
+        <svg class="tile-corner tile-corner--br" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M15 4V12C15 13.657 13.657 15 12 15H4" stroke="currentColor" stroke-width="1.1" /></svg>
+        <span class="tile-dot" aria-hidden="true"></span>
+        <span class="tile-body">
+          <span class="tile-title"><em class="album-title">Darktime</em> <span class="label-caps">— BANDCAMP PRE-ORDER</span></span>
+          <span class="tile-subtitle">Full album arrives December 21</span>
+        </span>
+      </a>
+
+      <!-- Tile 2 -->
+      <a
+        class="tile tile--featured"
+        href="https://inquiline.bandcamp.com/album/ruins"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg class="tile-corner tile-corner--tl" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 12V4C1 2.343 2.343 1 4 1H12" stroke="currentColor" stroke-width="1.1" /></svg>
+        <svg class="tile-corner tile-corner--tr" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M15 12V4C15 2.343 13.657 1 12 1H4" stroke="currentColor" stroke-width="1.1" /></svg>
+        <svg class="tile-corner tile-corner--bl" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 4V12C1 13.657 2.343 15 4 15H12" stroke="currentColor" stroke-width="1.1" /></svg>
+        <svg class="tile-corner tile-corner--br" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M15 4V12C15 13.657 13.657 15 12 15H4" stroke="currentColor" stroke-width="1.1" /></svg>
+        <span class="tile-dot" aria-hidden="true"></span>
+        <span class="tile-body">
+          <span class="tile-title"><em class="album-title">Ruins</em></span>
+          <span class="tile-subtitle">A cinematic darkwave critique of civilization</span>
+        </span>
+      </a>
+
+      <!-- Tile 3 -->
+      <a
+        class="tile"
+        href="https://inquiline.bandcamp.com/album/ombres"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg class="tile-corner tile-corner--tl" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 12V4C1 2.343 2.343 1 4 1H12" stroke="currentColor" stroke-width="1.1" /></svg>
+        <svg class="tile-corner tile-corner--tr" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M15 12V4C15 2.343 13.657 1 12 1H4" stroke="currentColor" stroke-width="1.1" /></svg>
+        <svg class="tile-corner tile-corner--bl" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 4V12C1 13.657 2.343 15 4 15H12" stroke="currentColor" stroke-width="1.1" /></svg>
+        <svg class="tile-corner tile-corner--br" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M15 4V12C15 13.657 13.657 15 12 15H4" stroke="currentColor" stroke-width="1.1" /></svg>
+        <span class="tile-dot" aria-hidden="true"></span>
+        <span class="tile-body">
+          <span class="tile-title"><em class="album-title">Ombres</em></span>
+          <span class="tile-subtitle">The debut record</span>
+        </span>
+      </a>
+
+      <!-- Tile 4 -->
+      <a
+        class="tile"
+        href="https://inquiline.bandcamp.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg class="tile-corner tile-corner--tl" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 12V4C1 2.343 2.343 1 4 1H12" stroke="currentColor" stroke-width="1.1" /></svg>
+        <svg class="tile-corner tile-corner--tr" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M15 12V4C15 2.343 13.657 1 12 1H4" stroke="currentColor" stroke-width="1.1" /></svg>
+        <svg class="tile-corner tile-corner--bl" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 4V12C1 13.657 2.343 15 4 15H12" stroke="currentColor" stroke-width="1.1" /></svg>
+        <svg class="tile-corner tile-corner--br" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M15 4V12C15 13.657 13.657 15 12 15H4" stroke="currentColor" stroke-width="1.1" /></svg>
+        <span class="tile-dot" aria-hidden="true"></span>
+        <span class="tile-body">
+          <span class="tile-title"><span class="label-caps">CIRCE —</span> <em class="album-title">Pantheon</em></span>
+          <span class="tile-subtitle">Inqüiline sounds. . .with a full band (Feb 2026)</span>
+        </span>
+      </a>
+    </nav>
+
+    <!-- 4. FOOTER -->
+    <footer class="hub-footer">
+      <p>&#10070; NORMAN, OKLAHOMA &middot; inquiline.audio &#10070;</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const iframe = document.getElementById('relic-iframe');
+      const deactivateBtn = document.getElementById('relic-deactivate');
+      const promptEl = document.getElementById('relic-prompt');
+
+      let isActive = false;
+
+      function activateRelic() {
+        if (isActive) return;
+        isActive = true;
+        body.classList.add('is-relic-active');
+        deactivateBtn.hidden = false;
+        promptEl.hidden = true;
+      }
+
+      function deactivateRelic() {
+        if (!isActive) return;
+        isActive = false;
+        body.classList.remove('is-relic-active');
+        deactivateBtn.hidden = true;
+        promptEl.hidden = false;
+        // Return focus to parent document so next tap into iframe re-triggers activation
+        if (document.activeElement === iframe) {
+          iframe.blur();
+        }
+        window.focus();
+      }
+
+      // Delay expansion slightly so the tap/click completes on UNMUTE ME
+      // before the iframe resizes into full-viewport mode.
+      window.addEventListener('blur', function () {
+        setTimeout(function () {
+          if (!document.hidden && document.activeElement === iframe) {
+            activateRelic();
+          }
+        }, 300);
+      });
+
+      window.addEventListener('message', function (e) {
+        if (e.origin === 'https://robvollmar.github.io' && e.data === 'darktime:unmuted') {
+          activateRelic();
+        }
+      });
+
+      deactivateBtn.addEventListener('click', deactivateRelic);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isActive) {
+          deactivateRelic();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
