@@ -482,6 +482,22 @@ body.is-relic-active .relic-viewport iframe {
   color: var(--text-footer);
 }
 
+.hub-footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(127, 148, 135, 0.45);
+  text-underline-offset: 0.2em;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease, text-shadow 0.18s ease;
+}
+
+.hub-footer a:hover,
+.hub-footer a:focus-visible {
+  color: var(--accent-lantern);
+  text-decoration-color: var(--accent-lantern);
+  text-shadow: 0 0 8px rgba(0, 230, 91, 0.35);
+  outline: none;
+}
+
 /* ==========================================================================
    Responsive Adjustments
    ========================================================================== */
