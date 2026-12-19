@@ -1,10 +1,8 @@
 /**
  * Inqüiline — Darktime Playback Minute Counter (Google Apps Script)
  *
- * Setup:
- * 1. Paste into your Google Sheet's Apps Script (Code.gs) and save.
- * 2. Deploy -> Manage deployments -> Edit -> New version -> Deploy.
- *    (Only requires Google Sheets permission; no Gmail needed.)
+ * Logs total playback and per-track playback in the "Playback" sheet.
+ * Paste into Code.gs -> Deploy -> Manage deployments -> Edit -> New version -> Deploy.
  */
 
 const SHEET_NAME = 'Playback';
@@ -18,7 +16,7 @@ function doPost(e) {
   try {
     const payload = JSON.parse(e.postData.contents || '{}');
     const seconds = Number(payload.seconds) || 0;
-    const track = String(payload.track || 'unknown').trim();
+    const track = String(payload.track || 'Unknown').trim();
 
     if (seconds <= 0 || seconds > 120) {
       return ContentService.createTextOutput('ignored');
@@ -28,19 +26,37 @@ function doPost(e) {
     let sheet = ss.getSheetByName(SHEET_NAME);
     if (!sheet) {
       sheet = ss.insertSheet(SHEET_NAME);
-      sheet.appendRow(['Total Seconds', 'Total Minutes', 'Last Track', 'Last Updated']);
-      sheet.appendRow([0, 0, '', '']);
+      sheet.appendRow(['Track', 'Seconds', 'Minutes', 'Last Updated']);
+      sheet.appendRow(['TOTAL', 0, 0, '']);
     }
 
-    const prevSeconds = Number(sheet.getRange(2, 1).getValue()) || 0;
-    const nextSeconds = prevSeconds + seconds;
-    const nextMinutes = Math.round((nextSeconds / 60) * 100) / 100;
+    const now = new Date();
+    updateRow(sheet, 'TOTAL', seconds, now);
+    updateRow(sheet, track, seconds, now);
 
-    sheet.getRange(2, 1, 1, 4).setValues([[nextSeconds, nextMinutes, track, new Date()]]);
     return ContentService.createTextOutput('ok');
   } catch (err) {
     return ContentService.createTextOutput('error');
   } finally {
     lock.releaseLock();
   }
+}
+
+function updateRow(sheet, label, addSeconds, now) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow > 1) {
+    const labels = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+    for (let i = 0; i < labels.length; i++) {
+      if (String(labels[i][0]).trim() === label) {
+        const row = i + 2;
+        const prevSec = Number(sheet.getRange(row, 2).getValue()) || 0;
+        const nextSec = prevSec + addSeconds;
+        const nextMin = Math.round((nextSec / 60) * 100) / 100;
+        sheet.getRange(row, 2, 1, 3).setValues([[nextSec, nextMin, now]]);
+        return;
+      }
+    }
+  }
+  const min = Math.round((addSeconds / 60) * 100) / 100;
+  sheet.appendRow([label, addSeconds, min, now]);
 }

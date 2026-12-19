@@ -224,6 +224,8 @@ body {
 }
 
 .cover-wrap {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   max-width: 300px;
   margin: 0 auto;
@@ -232,12 +234,71 @@ body {
   padding: 0.35rem;
 }
 
+.cover-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(217, 107, 39, 0.28) 0px,
+    rgba(217, 107, 39, 0.28) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+  opacity: 0;
+  animation: glitchOverlay 35s steps(1, end) -27s infinite;
+}
+
 .cover-img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+  animation: coverGlitch 35s steps(1, end) -27s infinite;
+}
+
+@keyframes coverGlitch {
+  0%, 95.9% {
+    transform: none;
+    filter: none;
+  }
+  96% {
+    transform: translate(-5px, 2px) skewX(-4deg);
+    filter: contrast(1.8) saturate(1.6) hue-rotate(-15deg);
+  }
+  96.4% {
+    transform: translate(6px, -2px) skewX(5deg);
+    filter: contrast(2) brightness(1.25) sepia(0.5);
+  }
+  96.8% {
+    transform: translate(-3px, 0) scale(1.02);
+    filter: invert(0.08) contrast(1.7);
+  }
+  97.2% {
+    transform: translate(4px, 1px) skewX(-2deg);
+    filter: contrast(1.5) saturate(1.5);
+  }
+  97.6%, 100% {
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes glitchOverlay {
+  0%, 95.9% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  96%, 97.4% {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+  97.6%, 100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
 }
 
 .hardware-controls {
