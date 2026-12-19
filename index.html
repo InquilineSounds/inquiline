@@ -373,6 +373,9 @@
       window.addEventListener('pagehide', flushPlaybackStats);
 
       audio.addEventListener('ended', function () {
+        flushPlaybackStats();
+        accumulatedSeconds = 0;
+        lastTick = 0;
         currentIndex = (currentIndex + 1) % TRACKS.length;
         trackBtns.forEach(function (b, i) {
           b.classList.toggle('is-active', i === currentIndex);
@@ -392,6 +395,9 @@
 
       trackBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
+          flushPlaybackStats();
+          accumulatedSeconds = 0;
+          lastTick = 0;
           currentIndex = Number(btn.dataset.index);
           trackBtns.forEach(function (b) { b.classList.remove('is-active'); });
           btn.classList.add('is-active');
