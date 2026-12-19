@@ -247,7 +247,7 @@ body {
     transparent 5px
   );
   opacity: 0;
-  animation: glitchOverlay 35s steps(1, end) -27s infinite;
+  animation: glitchOverlay 18s steps(1, end) -12s infinite;
 }
 
 .cover-img {
@@ -256,7 +256,7 @@ body {
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  animation: coverGlitch 35s steps(1, end) -27s infinite;
+  animation: coverGlitch 18s steps(1, end) -12s infinite;
 }
 
 @keyframes coverGlitch {
