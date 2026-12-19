@@ -4,25 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Inqüiline — Music for the End of the World</title>
-  <meta name="description" content="Inqüiline — darkwave and dungeon synth from Norman, Oklahoma. Explore the Darktime Relic interactive stem puzzle, Bandcamp pre-order, Ruins, Ombres, and Circe." />
-  <meta name="theme-color" content="#0b0e0d" />
+  <meta name="description" content="Inqüiline — darkwave and dungeon synth from Norman, Oklahoma. Listen to Darktime, claim a free track, and explore Ruins, Ombres, and Circe." />
+  <meta name="theme-color" content="#14110D" />
 
   <!-- Open Graph / Social Meta -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Inqüiline — Music for the End of the World" />
-  <meta property="og:description" content="Darkwave and dungeon synth from Norman, Oklahoma. Darktime Relic interactive stem puzzle, Bandcamp pre-order, Ruins, Ombres, and Circe." />
+  <meta property="og:description" content="Darkwave and dungeon synth from Norman, Oklahoma. Listen to Darktime, claim a free track, and explore Ruins, Ombres, and Circe." />
   <meta property="og:image" content="./inquiline.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Inqüiline — Music for the End of the World" />
   <meta name="twitter:description" content="Darkwave and dungeon synth from Norman, Oklahoma." />
   <meta name="twitter:image" content="./inquiline.png" />
 
-  <!-- Google Fonts: Cinzel & Cormorant Garamond -->
+  <!-- Google Fonts: UnifrakturMaguntia, Josefin Sans & Cormorant Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Josefin+Sans:wght@300;400;600&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <main class="hub">
@@ -53,9 +53,9 @@
       </div>
     </header>
 
-    <!-- 2. FEATURED INTERACTIVE FRAME: DARKTIME RELIC -->
-    <section class="relic-frame" aria-label="Darktime Relic Interactive Stem Puzzle">
-      <div class="relic-inner-border" aria-hidden="true"></div>
+    <!-- 2. DARKTIME HARDWARE PLAYER & EMAIL DISPENSER -->
+    <section class="player-frame" aria-label="Darktime Album Player">
+      <div class="player-inner-border" aria-hidden="true"></div>
 
       <!-- Victorian Corner Filigrees -->
       <svg class="filigree filigree--tl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -79,40 +79,43 @@
         <circle cx="18.5" cy="18.5" r="1.2" fill="currentColor" />
       </svg>
 
-      <div class="relic-topbar">
-        <button
-          type="button"
-          id="relic-deactivate"
-          class="relic-deactivate"
-          aria-label="Close Relic and return to Inqüiline links"
-          hidden
-        >&larr; RETURN TO LINKS &times;</button>
-        <h1 class="relic-title">
+      <div class="player-header">
+        <h1 class="player-title">
           <span class="album-title">Darktime</span>
-          <span class="label-caps">RELIC — INTERACTIVE STEM PUZZLE</span>
+          <span class="label-caps">— FULL ALBUM PREVIEW</span>
         </h1>
-        <p class="relic-prompt" id="relic-prompt">[TAP UNMUTE INSIDE RELIC TO ENTER]</p>
+        <span class="player-badge" id="player-status">STANDBY</span>
       </div>
 
-      <div class="relic-viewport">
-        <iframe
-          id="relic-iframe"
-          src="https://inquilinesounds.github.io/darktime-relic/"
-          title="Darktime Relic — Interactive Stem Puzzle"
-          allow="autoplay"
-          loading="eager"
-        ></iframe>
+      <div class="cover-wrap">
+        <a href="https://inquiline.bandcamp.com" target="_blank" rel="noopener noreferrer" aria-label="Darktime on Bandcamp">
+          <img
+            src="./cover_final.png"
+            alt="Darktime album cover"
+            class="cover-img"
+            decoding="async"
+          />
+        </a>
       </div>
 
-      <div class="relic-bottombar">
-        <a
-          class="relic-fullscreen"
-          href="https://inquilinesounds.github.io/darktime-relic/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >Fullscreen [&#8599;]</a>
-        <span class="relic-status">[TAP TO PLAY]</span>
+      <!-- 6-Track Selector -->
+      <ol class="track-list" id="track-list" aria-label="Darktime Tracklist">
+        <li><button type="button" class="track-btn is-active" data-index="0"><span class="track-num">01</span><span class="track-name">Droughtbreak</span></button></li>
+        <li><button type="button" class="track-btn" data-index="1"><span class="track-num">02</span><span class="track-name">Ghastwail</span></button></li>
+        <li><button type="button" class="track-btn" data-index="2"><span class="track-num">03</span><span class="track-name">Leaffall</span></button></li>
+        <li><button type="button" class="track-btn" data-index="3"><span class="track-num">04</span><span class="track-name">Darktime</span></button></li>
+        <li><button type="button" class="track-btn" data-index="4"><span class="track-num">05</span><span class="track-name">Burrowdown</span></button></li>
+        <li><button type="button" class="track-btn" data-index="5"><span class="track-num">06</span><span class="track-name">Aftermath</span></button></li>
+      </ol>
+
+      <!-- Transport -->
+      <div class="transport">
+        <button type="button" id="play-btn" class="play-btn" aria-label="Play">PLAY</button>
+        <input type="range" id="seek-bar" class="seek-bar" min="0" max="100" value="0" aria-label="Seek" />
+        <span class="time-readout" id="time-readout">0:00 / 0:00</span>
+        <input type="range" id="volume-bar" class="volume-bar" min="0" max="1" step="0.01" value="1" aria-label="Volume" title="Volume" />
       </div>
+
     </section>
 
     <!-- 3. LINK TILES -->
@@ -130,8 +133,26 @@
         <svg class="tile-corner tile-corner--br" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M15 4V12C15 13.657 13.657 15 12 15H4" stroke="currentColor" stroke-width="1.1" /></svg>
         <span class="tile-dot" aria-hidden="true"></span>
         <span class="tile-body">
-          <span class="tile-title"><em class="album-title">Darktime</em> <span class="label-caps">— BANDCAMP PRE-ORDER</span></span>
+          <span class="tile-title"><em class="album-title">Darktime</em> <span class="label-caps">— BANDCAMP</span></span>
           <span class="tile-subtitle">Full album arrives December 21</span>
+        </span>
+      </a>
+
+      <!-- Tile 2: Darktime Relic -->
+      <a
+        class="tile tile--featured"
+        href="https://inquilinesounds.github.io/darktime-relic/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg class="tile-corner tile-corner--tl" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 12V4C1 2.343 2.343 1 4 1H12" stroke="currentColor" stroke-width="1.1" /></svg>
+        <svg class="tile-corner tile-corner--tr" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M15 12V4C15 2.343 13.657 1 12 1H4" stroke="currentColor" stroke-width="1.1" /></svg>
+        <svg class="tile-corner tile-corner--bl" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 4V12C1 13.657 2.343 15 4 15H12" stroke="currentColor" stroke-width="1.1" /></svg>
+        <svg class="tile-corner tile-corner--br" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M15 4V12C15 13.657 13.657 15 12 15H4" stroke="currentColor" stroke-width="1.1" /></svg>
+        <span class="tile-dot" aria-hidden="true"></span>
+        <span class="tile-body">
+          <span class="tile-title"><em class="album-title">Darktime</em> <span class="label-caps">RELIC</span></span>
+          <span class="tile-subtitle">Interactive stem puzzle</span>
         </span>
       </a>
 
@@ -148,7 +169,7 @@
         <svg class="tile-corner tile-corner--br" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M15 4V12C15 13.657 13.657 15 12 15H4" stroke="currentColor" stroke-width="1.1" /></svg>
         <span class="tile-dot" aria-hidden="true"></span>
         <span class="tile-body">
-          <span class="tile-title"><em class="album-title">Ruins</em></span>
+          <span class="tile-title"><em class="album-title">Ruins</em> <span class="label-caps">— BANDCAMP</span></span>
           <span class="tile-subtitle">A cinematic darkwave critique of civilization</span>
         </span>
       </a>
@@ -166,7 +187,7 @@
         <svg class="tile-corner tile-corner--br" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M15 4V12C15 13.657 13.657 15 12 15H4" stroke="currentColor" stroke-width="1.1" /></svg>
         <span class="tile-dot" aria-hidden="true"></span>
         <span class="tile-body">
-          <span class="tile-title"><em class="album-title">Ombres</em></span>
+          <span class="tile-title"><em class="album-title">Ombres</em> <span class="label-caps">— BANDCAMP</span></span>
           <span class="tile-subtitle">The debut record</span>
         </span>
       </a>
@@ -198,57 +219,187 @@
 
   <script>
     (function () {
-      const body = document.body;
-      const iframe = document.getElementById('relic-iframe');
-      const deactivateBtn = document.getElementById('relic-deactivate');
-      const promptEl = document.getElementById('relic-prompt');
+      const STATS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzbWHJ9T9Lye3yIxXaySWjhM3lt3XGpUPjQqyjNprYeEvRTDuxb-_AwDmWJev6qoXvM/exec';
 
-      let isActive = false;
+      const TRACKS = [
+        { slug: 'droughtbreak', title: 'Droughtbreak' },
+        { slug: 'ghastwail', title: 'Ghastwail' },
+        { slug: 'leaffall', title: 'Leaffall' },
+        { slug: 'darktime', title: 'Darktime' },
+        { slug: 'burrowdown', title: 'Burrowdown' },
+        { slug: 'aftermath', title: 'Aftermath' }
+      ];
 
-      function activateRelic() {
-        if (isActive) return;
-        isActive = true;
-        body.classList.add('is-relic-active');
-        deactivateBtn.hidden = false;
-        promptEl.hidden = true;
+      let currentIndex = 0;
+      let isPlaying = false;
+      let accumulatedSeconds = 0;
+      let lastTick = 0;
+
+      const audio = new Audio();
+      audio.crossOrigin = 'anonymous';
+      let audioCtx = null;
+      let sourceNode = null;
+
+      const playBtn = document.getElementById('play-btn');
+      const seekBar = document.getElementById('seek-bar');
+      const volumeBar = document.getElementById('volume-bar');
+      const timeReadout = document.getElementById('time-readout');
+      const statusEl = document.getElementById('player-status');
+      const trackBtns = document.querySelectorAll('.track-btn');
+
+      function initWebAudio() {
+        if (audioCtx) return;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        audioCtx = new Ctx();
+        sourceNode = audioCtx.createMediaElementSource(audio);
+        sourceNode.connect(audioCtx.destination);
       }
 
-      function deactivateRelic() {
-        if (!isActive) return;
-        isActive = false;
-        body.classList.remove('is-relic-active');
-        deactivateBtn.hidden = true;
-        promptEl.hidden = false;
-        // Return focus to parent document so next tap into iframe re-triggers activation
-        if (document.activeElement === iframe) {
-          iframe.blur();
-        }
-        window.focus();
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
       }
 
-      // Delay expansion slightly so the tap/click completes on UNMUTE ME
-      // before the iframe resizes into full-viewport mode.
-      window.addEventListener('blur', function () {
-        setTimeout(function () {
-          if (!document.hidden && document.activeElement === iframe) {
-            activateRelic();
+      function getAudioPath() {
+        return './audio/' + TRACKS[currentIndex].slug + '-digital-33.mp3';
+      }
+
+      function loadTrack(autoPlay, preserveTime) {
+        const prevTime = preserveTime ? (audio.currentTime || 0) : 0;
+        const wasPlaying = isPlaying;
+        audio.src = getAudioPath();
+        audio.load();
+        statusEl.textContent = 'LOADING';
+
+        audio.onloadedmetadata = function () {
+          if (preserveTime && prevTime > 0 && prevTime < audio.duration) {
+            audio.currentTime = prevTime;
           }
-        }, 300);
-      });
+          timeReadout.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
+          if (autoPlay || wasPlaying) {
+            playAudio();
+          } else {
+            statusEl.textContent = 'READY';
+          }
+        };
 
-      window.addEventListener('message', function (e) {
-        if (e.origin === 'https://inquilinesounds.github.io' && e.data === 'darktime:unmuted') {
-          activateRelic();
+        audio.onerror = function () {
+          isPlaying = false;
+          playBtn.textContent = 'PLAY';
+          statusEl.textContent = 'OFFLINE';
+        };
+      }
+
+      function playAudio() {
+        initWebAudio();
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        audio.play().then(function () {
+          isPlaying = true;
+          playBtn.textContent = 'PAUSE';
+          statusEl.textContent = 'PLAYING';
+        }).catch(function () {
+          isPlaying = false;
+          playBtn.textContent = 'PLAY';
+          statusEl.textContent = 'STANDBY';
+        });
+      }
+
+      function pauseAudio() {
+        audio.pause();
+        isPlaying = false;
+        playBtn.textContent = 'PLAY';
+        statusEl.textContent = 'PAUSED';
+      }
+
+      playBtn.addEventListener('click', function () {
+        if (!audio.src) {
+          loadTrack(true);
+          return;
+        }
+        if (isPlaying) {
+          pauseAudio();
+        } else {
+          playAudio();
         }
       });
 
-      deactivateBtn.addEventListener('click', deactivateRelic);
+      function flushPlaybackStats() {
+        const secs = Math.round(accumulatedSeconds);
+        if (secs < 5) return;
+        accumulatedSeconds = 0;
+        const body = JSON.stringify({
+          seconds: secs,
+          track: TRACKS[currentIndex].title
+        });
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(STATS_ENDPOINT, body);
+        } else {
+          fetch(STATS_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: body,
+            keepalive: true
+          }).catch(function () {});
+        }
+      }
 
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && isActive) {
-          deactivateRelic();
+      audio.addEventListener('timeupdate', function () {
+        if (audio.duration) {
+          seekBar.value = (audio.currentTime / audio.duration) * 100;
+          timeReadout.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
+        }
+        if (isPlaying) {
+          const now = Date.now();
+          if (lastTick > 0) {
+            const delta = (now - lastTick) / 1000;
+            if (delta > 0 && delta < 5) {
+              accumulatedSeconds += delta;
+            }
+          }
+          lastTick = now;
+          if (accumulatedSeconds >= 30) {
+            flushPlaybackStats();
+          }
+        } else {
+          lastTick = 0;
         }
       });
+
+      window.addEventListener('pagehide', flushPlaybackStats);
+
+      audio.addEventListener('ended', function () {
+        currentIndex = (currentIndex + 1) % TRACKS.length;
+        trackBtns.forEach(function (b, i) {
+          b.classList.toggle('is-active', i === currentIndex);
+        });
+        loadTrack(true);
+      });
+
+      seekBar.addEventListener('input', function () {
+        if (audio.duration) {
+          audio.currentTime = (seekBar.value / 100) * audio.duration;
+        }
+      });
+
+      volumeBar.addEventListener('input', function () {
+        audio.volume = Number(volumeBar.value);
+      });
+
+      trackBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentIndex = Number(btn.dataset.index);
+          trackBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          loadTrack(true);
+        });
+      });
+
+      loadTrack(false);
     })();
   </script>
 </body>
